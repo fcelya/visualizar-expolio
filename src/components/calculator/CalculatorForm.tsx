@@ -152,7 +152,7 @@ export function CalculatorForm() {
           required
         />
         <p className="text-sm text-muted">
-          Lo que no gastas ni inviertes cada mes. Estimamos tu consumo como
+          Lo que no gastas cada mes. Estimamos tu consumo como
           neto − ahorro.
         </p>
       </fieldset>

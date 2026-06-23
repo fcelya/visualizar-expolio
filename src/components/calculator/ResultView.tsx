@@ -21,11 +21,46 @@ function hasParams(search: string): boolean {
   return params.has(URL_PARAMS.gross) || params.has(URL_PARAMS.region);
 }
 
+const SECRET_PHRASE = 'abalos';
+const SECRET_MESSAGE = 'Gasto en prostitutas no incluido';
+
 export function ResultView() {
   const [copied, setCopied] = useState(false);
   const [input, setInput] = useState<CalculatorInput>(DEFAULT_INPUT);
   const [result, setResult] = useState<CalculatorResult | null>(null);
   const [ready, setReady] = useState(false);
+  const [showSecretWarning, setShowSecretWarning] = useState(false);
+
+  useEffect(() => {
+    let buffer = '';
+    let timeout: ReturnType<typeof setTimeout>;
+
+    function resetBuffer() {
+      buffer = '';
+    }
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key.length !== 1) return;
+
+      clearTimeout(timeout);
+      buffer += e.key.toLowerCase();
+      if (buffer.length > SECRET_PHRASE.length) {
+        buffer = buffer.slice(-SECRET_PHRASE.length);
+      }
+      if (buffer === SECRET_PHRASE) {
+        setShowSecretWarning(true);
+        buffer = '';
+      }
+      timeout = setTimeout(resetBuffer, 2000);
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearTimeout(timeout);
+    };
+  }, []);
 
   useEffect(() => {
     if (!hasParams(window.location.search)) {
@@ -46,18 +81,53 @@ export function ResultView() {
     setTimeout(() => setCopied(false), 2000);
   }
 
+  const secretWarning = showSecretWarning && (
+    <div
+      className="fixed inset-0 z-[100] flex animate-fade items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="secret-warning-title"
+      onClick={() => setShowSecretWarning(false)}
+    >
+      <div
+        className="max-w-sm animate-rise rounded-xl border border-accent/40 bg-surface p-6 shadow-2xl shadow-accent/10"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <p
+          id="secret-warning-title"
+          className="text-lg font-semibold text-accent"
+          role="alert"
+        >
+          {SECRET_MESSAGE}
+        </p>
+        <Button
+          type="button"
+          className="mt-4 w-full"
+          onClick={() => setShowSecretWarning(false)}
+        >
+          Entendido
+        </Button>
+      </div>
+    </div>
+  );
+
   if (!ready || !result) {
     return (
-      <p className="text-muted" role="status">
-        Calculando…
-      </p>
+      <>
+        {secretWarning}
+        <p className="text-muted" role="status">
+          Calculando…
+        </p>
+      </>
     );
   }
 
   const isForal = result.warnings.includes('foral');
 
   return (
-    <div className="animate-rise space-y-16">
+    <>
+      {secretWarning}
+      <div className="animate-rise space-y-16">
       {isForal && (
         <div
           className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-300"
@@ -146,6 +216,7 @@ export function ResultView() {
           </a>
         </p>
       </footer>
-    </div>
+      </div>
+    </>
   );
 }

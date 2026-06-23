@@ -1,4 +1,4 @@
-# ¿Adónde va lo que genero? — Design Spec / PRD
+# ¿En qué se gastan mi dinero? — Design Spec / PRD
 
 *One-line pitch: una web sencilla que, a partir de tu sueldo y un par de datos, estima cuánto del valor que generas recauda el Estado español (cotizaciones, IRPF, IVA…) y en qué se lo gasta, todo trazado a fuentes oficiales.*
 

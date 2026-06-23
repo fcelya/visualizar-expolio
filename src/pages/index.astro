@@ -1,24 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { encodeInputString, DEFAULT_INPUT } from '../lib/url';
+
+const exampleUrl = `/resultado?${encodeInputString(DEFAULT_INPUT)}`;
 ---
 
 <BaseLayout>
-  <main class="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center px-6 py-16">
-    <p class="mb-4 text-sm font-medium uppercase tracking-widest text-muted">
+  <main class="animate-rise mx-auto flex min-h-[70dvh] max-w-3xl flex-col justify-center px-6 py-16">
+    <p class="mb-4 text-sm font-medium uppercase tracking-widest text-accent-strong">
       Divulgación fiscal
     </p>
-    <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-      ¿Adónde va lo que genero?
+    <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-6xl">
+      ¿Adónde va lo que <span class="bg-gradient-to-r from-accent to-accent-strong bg-clip-text text-transparent">genero</span>?
     </h1>
     <p class="mb-10 max-w-xl text-lg leading-relaxed text-muted">
       Descubre cuánto del valor que generas se queda el Estado y en qué se lo
       gasta — con cifras trazadas a fuentes oficiales.
     </p>
-    <a
-      href="/calcular"
-      class="inline-flex w-fit items-center rounded-lg bg-accent px-6 py-3 text-base font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    >
-      Calcular
-    </a>
+    <div class="flex flex-wrap gap-4">
+      <a
+        href="/calcular"
+        class="inline-flex w-fit items-center rounded-lg bg-accent px-6 py-3 text-base font-semibold text-white shadow-lg shadow-accent/20 transition-all hover:bg-accent-strong hover:shadow-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        Calcular
+      </a>
+      <a
+        href={exampleUrl}
+        class="inline-flex w-fit items-center rounded-lg border border-border bg-surface px-6 py-3 text-base font-semibold text-foreground transition-all hover:border-muted hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        Ver ejemplo (30.000 €, Madrid)
+      </a>
+    </div>
   </main>
 </BaseLayout>

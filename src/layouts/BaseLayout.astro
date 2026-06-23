@@ -4,12 +4,18 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
 }
 
 const {
-  title = '¿Adónde va lo que genero?',
+  title = '¿En qué se gastan mi dinero?',
   description = 'Estima cuánto del valor que generas recauda el Estado español y en qué se lo gasta.',
+  ogImage = '/og.svg',
 } = Astro.props;
+
+const siteUrl = Astro.site?.toString() ?? 'https://visualizar-expolio.pages.dev';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const analyticsToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 ---
 
 <!doctype html>
@@ -20,8 +26,51 @@ const {
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(ogImage, siteUrl).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, siteUrl).toString()} />
+
+    {
+      analyticsToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={`{"token": "${analyticsToken}"}`}
+        />
+      )
+    }
   </head>
   <body class="antialiased">
+    <header class="sticky top-0 z-50 border-b border-border bg-background/70 backdrop-blur-xl">
+      <nav
+        class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4"
+        aria-label="Principal"
+      >
+        <a href="/" class="text-lg font-bold tracking-tight text-foreground transition-colors hover:text-accent-strong">
+          ¿En qué se gastan mi dinero?
+        </a>
+        <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-muted">
+          <li><a href="/calcular" class="transition-colors hover:text-foreground">Calcular</a></li>
+          <li><a href="/metodologia" class="transition-colors hover:text-foreground">Metodología</a></li>
+          <li><a href="/fuentes" class="transition-colors hover:text-foreground">Fuentes</a></li>
+          <li><a href="/sobre" class="transition-colors hover:text-foreground">Sobre</a></li>
+        </ul>
+      </nav>
+    </header>
     <slot />
+    <footer class="border-t border-border py-8 text-center text-sm text-muted">
+      <p>
+        Estimación divulgativa ·{' '}
+        <a href="/sobre" class="underline hover:text-foreground">No es asesoramiento fiscal</a>
+      </p>
+    </footer>
   </body>
 </html>

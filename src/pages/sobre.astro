@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Sobre — ¿En qué se gastan mi dinero?" description="Qué es este proyecto y aviso legal.">
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <h1 class="mb-4 text-3xl font-bold tracking-tight md:text-4xl">Sobre este proyecto</h1>
+    <div class="space-y-6 text-muted leading-relaxed">
+      <p>
+        <strong class="text-foreground">¿En qué se gastan mi dinero?</strong> es una herramienta de divulgación fiscal que responde a una pregunta simple: de todo el valor que generas como asalariado, ¿cuánto capta el Estado español y en qué se lo gasta?
+      </p>
+      <p>
+        Partimos del <strong class="text-foreground">coste real para tu empresa</strong> (no solo el bruto de tu nómina), incluimos cotizaciones, IRPF, IVA e impuestos especiales, y conectamos tu aportación personal con el <strong class="text-foreground">gasto público real</strong> desglosado por funciones COFOG.
+      </p>
+
+      <blockquote class="border-l-4 border-accent pl-4 italic text-foreground">
+        Esto es una estimación divulgativa, no asesoramiento fiscal. No modelamos deducciones personales específicas, rentas del ahorro, planes de pensiones ni la normativa foral exacta. Usa este resultado para entender el panorama, no para tomar decisiones fiscales.
+      </blockquote>
+
+      <h2 class="text-xl font-semibold text-foreground">Datos y rigor</h2>
+      <p>
+        Cada cifra enlaza a su <a href="/fuentes" class="underline hover:text-foreground">fuente oficial</a>. Los parámetros se actualizan anualmente.
+      </p>
+    </div>
+  </main>
+</BaseLayout>

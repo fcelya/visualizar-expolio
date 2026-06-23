@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllSources } from '../lib/data';
+---
+
+<BaseLayout title="Fuentes — ¿En qué se gastan mi dinero?">
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <h1 class="mb-4 text-3xl font-bold tracking-tight md:text-4xl">Fuentes oficiales</h1>
+    <p class="mb-10 text-muted">
+      Cada parámetro fiscal y de gasto está trazado a una fuente pública verificable.
+    </p>
+    <ul class="space-y-8">
+      {
+        getAllSources().map((source) => (
+          <li class="rounded-xl border border-border bg-surface p-6 transition-colors hover:border-muted">
+            <p class="text-sm font-medium uppercase tracking-widest text-muted">
+              {source.publisher} · {source.referenceYear}
+            </p>
+            <h2 class="mt-2 text-xl font-semibold">
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline decoration-border underline-offset-2 hover:decoration-accent"
+              >
+                {source.title}
+              </a>
+            </h2>
+            <ul class="mt-4 space-y-1 text-sm text-muted">
+              {source.backs.map((param) => (
+                <li>· {param}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</BaseLayout>

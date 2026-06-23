@@ -9,6 +9,24 @@ El spec completo está en [`docs/PRD.md`](docs/PRD.md).
 - Node.js ≥ 20
 - [pnpm](https://pnpm.io/) 9
 
+### Si `pnpm` no se encuentra
+
+En WSL/Linux, instálalo una vez:
+
+```bash
+curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=9.2.0 sh -
+source ~/.bashrc   # o abre una terminal nueva
+pnpm -v            # debe mostrar 9.2.0
+```
+
+Alternativas sin instalar pnpm globalmente:
+
+```bash
+npx pnpm@9.2.0 dev          # usa pnpm vía npx
+npm run dev                 # funciona si ya existe node_modules/
+./node_modules/.bin/astro dev
+```
+
 ## Desarrollo local
 
 ```bash
@@ -57,6 +75,16 @@ test/               # Tests Vitest
 3. Cloudflare detectará `pnpm` si existe `pnpm-lock.yaml` en la raíz.
 
 No se necesitan secretos para el MVP (sitio 100% estático).
+
+### Analítica (opcional)
+
+Cloudflare Web Analytics sin cookies. Crea un beacon en el dashboard de Cloudflare y define:
+
+```bash
+PUBLIC_CF_BEACON_TOKEN=tu-token
+```
+
+En build/deploy (Cloudflare Pages → Settings → Environment variables).
 
 ## CI
 

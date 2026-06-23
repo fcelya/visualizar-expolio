@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Metodología — ¿En qué se gastan mi dinero?" description="Método, supuestos y límites del estimador fiscal divulgativo.">
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <h1 class="mb-4 text-3xl font-bold tracking-tight md:text-4xl">Metodología</h1>
+    <div class="space-y-6 text-muted leading-relaxed">
+      <p>
+        Este sitio es un <strong class="text-foreground">estimador divulgativo</strong>, no una calculadora de nómina ni asesoramiento fiscal. Reconstruye la cascada completa de lo que capta el Estado a partir de unas pocas preguntas.
+      </p>
+
+      <h2 class="text-xl font-semibold text-foreground">Qué calculamos</h2>
+      <ol class="list-decimal space-y-2 pl-6">
+        <li><strong class="text-foreground">Valor que generas</strong> — salario bruto + cotización a cargo de la empresa (con topes de cotización 2025).</li>
+        <li><strong class="text-foreground">Cotizaciones</strong> — Seguridad Social empresa y trabajador (régimen general, contrato indefinido).</li>
+        <li><strong class="text-foreground">IRPF</strong> — escala estatal + autonómica de tu CCAA, con mínimo personal/familiar y reducción por rendimientos del trabajo (art. 20).</li>
+        <li><strong class="text-foreground">Consumo estimado</strong> — neto en nómina menos tu ahorro mensual × 12.</li>
+        <li><strong class="text-foreground">IVA e impuestos especiales</strong> — tipos efectivos medios sobre el consumo (15% y 3%).</li>
+        <li><strong class="text-foreground">Reparto en gasto</strong> — tu aportación total repartida proporcionalmente sobre el desglose COFOG 2024 del conjunto de las AAPP, con desglose por <em>grupos</em> (segundo nivel: primaria/secundaria en educación, hospitalario/ambulatorio en sanidad, pensiones, etc.).</li>
+      </ol>
+
+      <h2 class="text-xl font-semibold text-foreground">Supuestos y límites</h2>
+      <ul class="list-disc space-y-2 pl-6">
+        <li>Solo <strong class="text-foreground">asalariados</strong> en régimen general. Autónomos, rentas del ahorro y deducciones autonómicas específicas quedan fuera.</li>
+        <li><strong class="text-foreground">País Vasco y Navarra</strong>: estimación aproximada (escala estatal × 2). No se aplica la normativa foral.</li>
+        <li>El <strong class="text-foreground">consumo</strong> es una proxy: no conocemos tu cesta real de compra.</li>
+        <li>El <strong class="text-foreground">reparto COFOG</strong> asume que tu euro se gasta como el euro medio del conjunto de administraciones.</li>
+        <li>Las cifras de gasto provienen del <strong class="text-foreground">informe IGAE COFOG</strong> (AAPP consolidadas), no de los Presupuestos Generales del Estado. El PGE solo recoge el gasto del Estado central y las transferencias a CCAA y entidades locales; el informe IGAE integra el gasto real de Estado, CCAA, ayuntamientos y Seguridad Social, ya neto de transferencias entre administraciones.</li>
+        <li>Datos mezclados por dominio: cotizaciones e IRPF <strong class="text-foreground">2025</strong>; recaudación/consumo y gasto <strong class="text-foreground">2024</strong>.</li>
+      </ul>
+
+      <p>
+        Consulta las <a href="/fuentes" class="underline hover:text-foreground">fuentes oficiales</a> de cada parámetro.
+      </p>
+    </div>
+  </main>
+</BaseLayout>

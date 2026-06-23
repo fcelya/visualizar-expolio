@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CalculatorForm } from '../components/calculator/CalculatorForm';
+---
+
+<BaseLayout title="Calcular — ¿En qué se gastan mi dinero?">
+  <main class="animate-rise mx-auto max-w-xl px-6 py-12">
+    <header class="mb-10">
+      <p class="mb-2 text-sm font-medium uppercase tracking-widest text-accent-strong">
+        Calculador
+      </p>
+      <h1 class="text-3xl font-bold tracking-tight md:text-4xl">
+        Cuatro datos. Una foto completa.
+      </h1>
+      <p class="mt-4 text-muted">
+        Introduce tu bruto, comunidad autónoma, situación familiar y ahorro
+        mensual. Te mostramos cuánto capta el Estado y en qué se lo gasta.
+      </p>
+    </header>
+    <CalculatorForm client:load />
+  </main>
+</BaseLayout>

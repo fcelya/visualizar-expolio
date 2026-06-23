@@ -35,7 +35,7 @@ Coste de operar el MVP ≈ **0–10 €/mes** (hosting estático en free tier + 
 ## 4. Scope
 
 ### MVP (must-haves)
-1. **Calculador de recaudación** con 3 preguntas: salario bruto anual, comunidad autónoma, situación familiar (nº de hijos / declaración individual o conjunta) + 1 dato de consumo fácil (**ahorro mensual aproximado**).
+1. **Calculadora de recaudación** con 3 preguntas: salario bruto anual, comunidad autónoma, situación familiar (nº de hijos / declaración individual o conjunta) + 1 dato de consumo fácil (**ahorro mensual aproximado**).
 2. **Visualización de la cascada** de recaudación por concepto: cotización empresa, cotización trabajador, IRPF, IVA, impuestos especiales → y lo que te queda neto-tras-consumo.
 3. **Desglose de gasto**: tomando tu aportación total estimada, repartirla proporcionalmente sobre las 10 divisiones COFOG del conjunto de las AAPP (con intereses de la deuda y pensiones destacados), en € "tuyos" y en %.
 4. **Sección Fuentes y Metodología**: cada parámetro con su fuente oficial, año de referencia, y explicación del método y sus límites.

@@ -126,9 +126,12 @@ export function ResultView() {
         <p className="text-muted">
           Tus {formatCurrency(result.totalToState)} se reparten proporcionalmente
           sobre el gasto público real del conjunto de las AAPP (COFOG 2024).
-          Pulsa en cada partida para ver qué incluye.
+          Pasa el cursor sobre cada partida para ver su desglose.
         </p>
-        <GastoChart allocation={result.spendingAllocation} />
+        <GastoChart
+          allocation={result.spendingAllocation}
+          totalToState={result.totalToState}
+        />
       </section>
 
       <footer className="border-t border-border pt-8 text-sm text-muted">

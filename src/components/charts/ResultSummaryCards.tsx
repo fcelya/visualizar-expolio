@@ -14,19 +14,19 @@ export function ResultSummaryCards({ result }: ResultSummaryCardsProps) {
       accent: false,
     },
     {
-      label: 'Total al Estado',
-      value: formatCurrency(result.totalToState),
-      sub: `${formatPercent(result.effectiveRateOnValue)} de lo que generas`,
-      accent: true,
-    },
-    {
-      label: 'Neto en nómina',
+      label: 'Lo que entra en tu cuenta',
       value: formatCurrency(result.netIncome),
       sub: 'Después de cotización trabajador e IRPF',
       accent: false,
     },
     {
-      label: 'Lo que te queda',
+      label: 'Lo que se queda el Estado',
+      value: formatCurrency(result.totalToState),
+      sub: `${formatPercent(result.effectiveRateOnValue)} de lo que generas`,
+      accent: true,
+    },
+    {
+      label: 'Lo que disfrutas tú',
       value: formatCurrency(result.takeHomeAfterConsumptionTax),
       sub: 'Tras IVA e impuestos especiales sobre tu consumo',
       accent: false,

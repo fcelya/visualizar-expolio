@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "deploy": "pnpm build && npx wrangler@3 pages deploy dist --project-name=visualizar-expolio"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",

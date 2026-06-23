@@ -4,6 +4,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  site: 'https://visualizar-expolio.pages.dev',
   output: 'static',
   integrations: [react()],
   vite: {

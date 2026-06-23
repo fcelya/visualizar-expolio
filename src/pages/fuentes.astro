@@ -3,11 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getAllSources } from '../lib/data';
 ---
 
-<BaseLayout title="Fuentes — ¿En qué se gastan mi dinero?">
+<BaseLayout title="Fuentes — ¿En qué se gastan mi dinero?" description="Fuentes oficiales que respaldan cada cifra del estimador fiscal.">
   <main class="mx-auto max-w-3xl px-6 py-12">
     <h1 class="mb-4 text-3xl font-bold tracking-tight md:text-4xl">Fuentes oficiales</h1>
-    <p class="mb-10 text-muted">
-      Cada parámetro fiscal y de gasto está trazado a una fuente pública verificable.
+    <p class="mb-10 text-muted leading-relaxed">
+      Cada cifra de la calculadora — cotizaciones, IRPF, consumo y reparto del gasto público —
+      está trazada a una publicación oficial. Los años de referencia pueden diferir por dominio
+      (fiscal 2025, recaudación y gasto 2024), como se indica en cada fuente.
     </p>
     <ul class="space-y-8">
       {
@@ -26,9 +28,13 @@ import { getAllSources } from '../lib/data';
                 {source.title}
               </a>
             </h2>
-            <ul class="mt-4 space-y-1 text-sm text-muted">
-              {source.backs.map((param) => (
-                <li>· {param}</li>
+            <p class="mt-4 text-sm font-medium text-foreground">Datos que obtenemos de esta fuente</p>
+            <ul class="mt-2 space-y-2 text-sm text-muted leading-relaxed">
+              {source.covers.map((item) => (
+                <li class="flex gap-2">
+                  <span class="text-muted" aria-hidden="true">·</span>
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
           </li>

@@ -63,7 +63,7 @@ export const sourceRefSchema = z.object({
   title: z.string(),
   url: z.string().url(),
   referenceYear: z.number(),
-  backs: z.array(z.string()),
+  covers: z.array(z.string()).min(1),
 });
 
 export type SourceRef = z.infer<typeof sourceRefSchema>;

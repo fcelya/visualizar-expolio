@@ -67,24 +67,71 @@ test/               # Tests Vitest
 
 ## Deploy (Cloudflare Pages)
 
-1. Conecta el repositorio en [Cloudflare Pages](https://pages.cloudflare.com/).
-2. Configuración de build:
-   - **Build command:** `pnpm build`
-   - **Build output directory:** `dist`
-   - **Node version:** 20
-3. Cloudflare detectará `pnpm` si existe `pnpm-lock.yaml` en la raíz.
+El sitio es estático (`dist/`). Dos formas de publicarlo:
 
-No se necesitan secretos para el MVP (sitio 100% estático).
+### Opción A — Git + dashboard (recomendada)
+
+1. **Sube el repo a GitHub** (aún no hay `remote` configurado):
+
+   ```bash
+   git add -A
+   git commit -m "Preparar despliegue"
+   gh auth login
+   gh repo create visualizar-expolio --public --source=. --push
+   ```
+
+   Si ya tienes repo, solo añade el remote y haz push:
+
+   ```bash
+   git remote add origin git@github.com:TU_USUARIO/visualizar-expolio.git
+   git push -u origin master
+   ```
+
+2. En [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+
+3. Selecciona el repositorio y configura el build:
+
+   | Campo | Valor |
+   |-------|--------|
+   | **Framework preset** | Astro (o None) |
+   | **Build command** | `pnpm build` |
+   | **Build output directory** | `dist` |
+   | **Root directory** | `/` |
+
+4. En **Settings → Environment variables** (Production), añade si hace falta:
+
+   | Variable | Valor |
+   |----------|--------|
+   | `NODE_VERSION` | `20` |
+
+5. **Save and Deploy**. La URL será algo como `https://visualizar-expolio.pages.dev`.
+
+6. **Dominio propio** (opcional): Pages → tu proyecto → **Custom domains** → añade tu dominio y sigue el asistente DNS.
+
+### Opción B — CLI (sin Git)
+
+Requiere Node 20+ y cuenta Cloudflare:
+
+```bash
+npx wrangler@3 login          # abre el navegador para autenticarte
+pnpm deploy                     # build + sube dist/ a Pages
+```
+
+La primera vez crea el proyecto `visualizar-expolio` en tu cuenta.
 
 ### Analítica (opcional)
 
-Cloudflare Web Analytics sin cookies. Crea un beacon en el dashboard de Cloudflare y define:
+Cloudflare Web Analytics sin cookies. En el dashboard de Cloudflare crea un beacon y define en Pages → **Environment variables**:
 
 ```bash
 PUBLIC_CF_BEACON_TOKEN=tu-token
 ```
 
-En build/deploy (Cloudflare Pages → Settings → Environment variables).
+Vuelve a desplegar para que el script se incluya en el HTML.
+
+### Tras el primer deploy
+
+Si usas un dominio distinto de `*.pages.dev`, actualiza `site` en `astro.config.mjs` para que las URLs canónicas y Open Graph sean correctas.
 
 ## CI
 

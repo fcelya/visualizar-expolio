@@ -23,20 +23,20 @@ describe('SpendingData 2024', () => {
     }
   });
 
-  it('has highlighted subfunctions for pensions and debt interest', () => {
+  it('has pension and debt subfunctions with exact IGAE amounts', () => {
     const data = getSpendingData();
     const social = data.functions.find((f) => f.code === '10');
     const general = data.functions.find((f) => f.code === '01');
 
-    const pensionCodes = social?.subfunctions
-      ?.filter((s) => s.highlight)
-      .map((s) => s.code);
-    expect(pensionCodes).toContain('10.2');
-    expect(pensionCodes).toContain('10.3');
-
-    const debt = general?.subfunctions?.find((s) => s.code === '01.7');
-    expect(debt?.highlight).toBe(true);
-    expect(debt?.amount).toBe(39_644);
+    expect(social?.subfunctions?.find((s) => s.code === '10.2')?.amount).toBe(
+      165_050,
+    );
+    expect(social?.subfunctions?.find((s) => s.code === '10.3')?.amount).toBe(
+      35_425,
+    );
+    expect(general?.subfunctions?.find((s) => s.code === '01.7')?.amount).toBe(
+      39_644,
+    );
   });
 
   it('education has group-level breakdown including primary and secondary', () => {

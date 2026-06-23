@@ -72,10 +72,13 @@ describe('calculate', () => {
     expect(Math.abs(sum - result.totalToState)).toBeLessThanOrEqual(1);
   });
 
-  it('includes highlighted pension and debt items', () => {
+  it('includes subfunction breakdown for pensions and debt', () => {
     const result = calculate(baseInput);
-    const highlighted = result.spendingAllocation.filter((a) => a.highlight);
-    expect(highlighted.some((a) => a.code.startsWith('10.'))).toBe(true);
-    expect(highlighted.some((a) => a.code === '01.7')).toBe(true);
+    expect(
+      result.spendingAllocation.some((a) => a.code === '10.2'),
+    ).toBe(true);
+    expect(
+      result.spendingAllocation.some((a) => a.code === '01.7'),
+    ).toBe(true);
   });
 });

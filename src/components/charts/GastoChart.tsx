@@ -1,38 +1,52 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { SpendingAllocationItem } from '@/lib/engine/types';
 import { formatCurrency, formatPercent } from '../ui/SourceLink';
 import { AccessibleDataTable } from './AccessibleDataTable';
 
 interface GastoChartProps {
   allocation: SpendingAllocationItem[];
+  totalToState: number;
 }
 
+const CATEGORY_COLORS: Record<string, string> = {
+  '10': '#fb7185',
+  '07': '#f472b6',
+  '01': '#e879f9',
+  '04': '#c084fc',
+  '09': '#a78bfa',
+  '03': '#818cf8',
+  '08': '#6366f1',
+  '05': '#4f46e5',
+  '02': '#4338ca',
+  '06': '#3730a3',
+};
+
 function getTopLevel(allocation: SpendingAllocationItem[]) {
-  return allocation.filter((a) => !a.parentCode);
+  return allocation
+    .filter((a) => !a.parentCode)
+    .sort((a, b) => b.amount - a.amount);
 }
 
 function getSubfunctions(
   allocation: SpendingAllocationItem[],
   parentCode: string,
 ) {
-  return allocation.filter((a) => a.parentCode === parentCode);
+  return allocation
+    .filter((a) => a.parentCode === parentCode)
+    .sort((a, b) => b.amount - a.amount);
 }
 
-function getHighlightBadge(
-  subs: SpendingAllocationItem[],
-): string | null {
-  const highlighted = subs.filter((s) => s.highlight);
-  if (highlighted.length === 0) return null;
-  if (highlighted.length === 1) return highlighted[0]!.name;
-  return `incluye ${highlighted.map((s) => s.name.toLowerCase()).join(', ')}`;
-}
+export function GastoChart({ allocation, totalToState }: GastoChartProps) {
+  const [activeCode, setActiveCode] = useState<string | null>(null);
 
-export function GastoChart({ allocation }: GastoChartProps) {
-  const [openCode, setOpenCode] = useState<string | null>(null);
-  const topLevel = getTopLevel(allocation);
-  const maxPct = Math.max(...topLevel.map((a) => a.pct), 0.0001);
+  const categories = useMemo(() => getTopLevel(allocation), [allocation]);
 
-  const tableData = topLevel.flatMap((item) => {
+  const activeCategory = categories.find((c) => c.code === activeCode) ?? null;
+  const activeSubs = activeCategory
+    ? getSubfunctions(allocation, activeCategory.code)
+    : [];
+
+  const tableData = categories.flatMap((item) => {
     const subs = getSubfunctions(allocation, item.code);
     const rows = [
       {
@@ -52,129 +66,142 @@ export function GastoChart({ allocation }: GastoChartProps) {
   });
 
   return (
-    <div className="space-y-8">
-      <ul className="space-y-2">
-        {topLevel.map((item) => {
-          const subs = getSubfunctions(allocation, item.code);
-          const isOpen = openCode === item.code;
-          const highlightBadge = getHighlightBadge(subs);
+    <div className="space-y-6">
+      <div className="rounded-xl border border-border bg-surface px-5 py-4">
+        <p className="text-sm font-medium uppercase tracking-widest text-muted">
+          Tu aportación al gasto público
+        </p>
+        <p className="mt-1 text-3xl font-bold tabular-nums text-foreground">
+          {formatCurrency(totalToState)}
+        </p>
+      </div>
 
-          return (
-            <li
-              key={item.code}
-              className={`overflow-hidden rounded-xl border transition-colors ${
-                isOpen
-                  ? 'border-muted bg-surface'
-                  : 'border-border bg-surface hover:border-muted'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() =>
-                  setOpenCode((prev) => (prev === item.code ? null : item.code))
-                }
-                aria-expanded={isOpen}
-                aria-controls={`gasto-detail-${item.code}`}
-                className="flex w-full flex-col gap-2 px-4 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-5"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="flex items-center gap-2 font-medium text-foreground">
-                    <svg
-                      className={`size-4 shrink-0 text-muted transition-transform duration-200 ${
-                        isOpen ? 'rotate-90' : ''
-                      }`}
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M7.21 4.21a1 1 0 0 1 1.42 0l5 5a1 1 0 0 1 0 1.42l-5 5a1 1 0 0 1-1.42-1.42L11.59 10 7.21 5.62a1 1 0 0 1 0-1.41Z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    {item.name}
-                    {highlightBadge && (
-                      <span className="rounded-full bg-accent-muted px-2 py-0.5 text-xs font-medium text-accent-strong">
-                        {highlightBadge}
+      <div
+        className="flex h-16 w-full overflow-hidden rounded-xl border border-border"
+        role="img"
+        aria-label="Reparto de tu aportación por función de gasto público"
+      >
+        {categories.map((cat) => (
+          <button
+            type="button"
+            key={cat.code}
+            onMouseEnter={() => setActiveCode(cat.code)}
+            onMouseLeave={() => setActiveCode(null)}
+            onFocus={() => setActiveCode(cat.code)}
+            onBlur={() => setActiveCode(null)}
+            onClick={() =>
+              setActiveCode((prev) => (prev === cat.code ? null : cat.code))
+            }
+            className="bar-grow h-full min-w-px border-r border-background/40 transition-opacity last:border-r-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+            style={{
+              width: `${cat.pct * 100}%`,
+              backgroundColor: CATEGORY_COLORS[cat.code] ?? '#737373',
+              opacity: activeCode && activeCode !== cat.code ? 0.35 : 1,
+            }}
+            aria-label={`${cat.name}: ${formatCurrency(cat.amount)} (${formatPercent(cat.pct)})`}
+          />
+        ))}
+      </div>
+
+      {activeCategory && activeSubs.length > 0 && (
+        <div
+          className="animate-fade rounded-xl border border-border bg-surface p-4 sm:p-5"
+          role="region"
+          aria-label={`Desglose de ${activeCategory.name}`}
+        >
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="flex items-center gap-2 text-base font-semibold text-foreground">
+              <span
+                className="size-3 shrink-0 rounded-full"
+                style={{
+                  backgroundColor: CATEGORY_COLORS[activeCategory.code] ?? '#737373',
+                }}
+                aria-hidden="true"
+              />
+              {activeCategory.name}
+            </h3>
+            <span className="text-right">
+              <span className="font-semibold tabular-nums text-foreground">
+                {formatCurrency(activeCategory.amount)}
+              </span>
+              <span className="ml-2 text-sm text-muted tabular-nums">
+                {formatPercent(activeCategory.pct)}
+              </span>
+            </span>
+          </div>
+
+          <ul className="space-y-2">
+            {activeSubs.map((sub) => {
+              const subShareOfCategory =
+                activeCategory.amount > 0
+                  ? sub.amount / activeCategory.amount
+                  : 0;
+
+              return (
+                <li key={sub.code}>
+                  <div className="mb-1 flex items-center justify-between gap-3 text-sm">
+                    <span className="text-foreground">{sub.name}</span>
+                    <span className="shrink-0 text-right tabular-nums">
+                      <span className="font-medium text-foreground">
+                        {formatCurrency(sub.amount)}
                       </span>
-                    )}
-                  </span>
-                  <span className="text-right">
-                    <span className="block font-semibold text-foreground tabular-nums">
-                      {formatCurrency(item.amount)}
+                      <span className="ml-2 text-xs text-muted">
+                        {formatPercent(sub.pct)}
+                      </span>
                     </span>
-                    <span className="block text-xs text-muted tabular-nums">
-                      {formatPercent(item.pct)}
-                    </span>
-                  </span>
-                </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-surface-hover">
-                  <div
-                    className="bar-grow h-full rounded-full bg-gradient-to-r from-accent to-accent-strong"
-                    style={{ width: `${(item.pct / maxPct) * 100}%` }}
-                  />
-                </div>
-              </button>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-hover">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-accent/70 to-accent"
+                      style={{ width: `${subShareOfCategory * 100}%` }}
+                    />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
 
-              {isOpen && (
-                <div
-                  id={`gasto-detail-${item.code}`}
-                  className="animate-fade border-t border-border px-4 py-4 sm:px-5"
-                >
-                  {item.description && (
-                    <p className="text-sm leading-relaxed text-muted">
-                      {item.description}
-                    </p>
-                  )}
-
-                  {subs.length > 0 ? (
-                    <div className="mt-4 space-y-3">
-                      <p className="text-xs font-medium uppercase tracking-widest text-muted">
-                        Desglose por grupos COFOG
-                      </p>
-                      {subs.map((sub) => (
-                        <div
-                          key={sub.code}
-                          className={`rounded-lg border p-3 ${
-                            sub.highlight
-                              ? 'border-accent/30 bg-accent-muted'
-                              : 'border-border bg-background'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-3">
-                            <span
-                              className={`text-sm font-medium ${
-                                sub.highlight
-                                  ? 'text-accent-strong'
-                                  : 'text-foreground'
-                              }`}
-                            >
-                              {sub.name}
-                            </span>
-                            <span className="text-right">
-                              <span className="block text-sm font-semibold text-foreground tabular-nums">
-                                {formatCurrency(sub.amount)}
-                              </span>
-                              <span className="block text-xs text-muted tabular-nums">
-                                {formatPercent(sub.pct)}
-                              </span>
-                            </span>
-                          </div>
-                          {sub.description && (
-                            <p className="mt-2 text-sm leading-relaxed text-muted">
-                              {sub.description}
-                            </p>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              )}
-            </li>
-          );
-        })}
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {categories.map((cat) => (
+          <li
+            key={cat.code}
+            onMouseEnter={() => setActiveCode(cat.code)}
+            onMouseLeave={() => setActiveCode(null)}
+            onClick={() =>
+              setActiveCode((prev) => (prev === cat.code ? null : cat.code))
+            }
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setActiveCode((prev) => (prev === cat.code ? null : cat.code));
+              }
+            }}
+            role="button"
+            tabIndex={0}
+            className={`flex items-center gap-3 rounded-lg border p-3 transition-all ${
+              activeCode === cat.code
+                ? 'border-muted bg-surface-hover'
+                : 'border-border bg-surface'
+            }`}
+          >
+            <span
+              className="size-3 shrink-0 rounded-full"
+              style={{ backgroundColor: CATEGORY_COLORS[cat.code] ?? '#737373' }}
+              aria-hidden="true"
+            />
+            <span className="flex-1 text-sm text-muted">{cat.name}</span>
+            <span className="text-right">
+              <span className="block text-sm font-semibold text-foreground tabular-nums">
+                {formatCurrency(cat.amount)}
+              </span>
+              <span className="block text-xs text-muted tabular-nums">
+                {formatPercent(cat.pct)}
+              </span>
+            </span>
+          </li>
+        ))}
       </ul>
 
       <details className="group">

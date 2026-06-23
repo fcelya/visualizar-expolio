@@ -23,7 +23,6 @@ export const spendingData2024: SpendingData = {
           code: '10.2',
           name: 'Edad avanzada (pensiones de jubilación)',
           amount: 165_050,
-          highlight: true,
           description:
             'La mayor partida del gasto público: pensiones contributivas de jubilación que cobran los mayores de 65 años (y jubilaciones anticipadas).',
         },
@@ -31,7 +30,6 @@ export const spendingData2024: SpendingData = {
           code: '10.3',
           name: 'Supérstites (pensiones de viudedad y orfandad)',
           amount: 35_425,
-          highlight: true,
           description:
             'Pensiones que perciben cónyuges supervivientes (viudedad) e hijos (orfandad) tras el fallecimiento del titular.',
         },
@@ -161,7 +159,6 @@ export const spendingData2024: SpendingData = {
           code: '01.7',
           name: 'Operaciones de deuda pública (intereses)',
           amount: 39_644,
-          highlight: true,
           description:
             'Lo que el Estado paga en intereses por la deuda acumulada. No reduce la deuda: solo cubre el coste de financiarla.',
         },

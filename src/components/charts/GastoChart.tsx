@@ -167,8 +167,6 @@ export function GastoChart({ allocation, totalToState }: GastoChartProps) {
         {categories.map((cat) => (
           <li
             key={cat.code}
-            onMouseEnter={() => setActiveCode(cat.code)}
-            onMouseLeave={() => setActiveCode(null)}
             onClick={() =>
               setActiveCode((prev) => (prev === cat.code ? null : cat.code))
             }

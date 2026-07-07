@@ -14,6 +14,12 @@ export function ResultSummaryCards({ result }: ResultSummaryCardsProps) {
       accent: false,
     },
     {
+      label: 'Tu sueldo bruto',
+      value: formatCurrency(result.valueGenerated - result.employerSS),
+      sub: 'Salario bruto anual, antes de cotización trabajador e IRPF',
+      accent: false,
+    },
+    {
       label: 'Lo que entra en tu cuenta',
       value: formatCurrency(result.netIncome),
       sub: 'Después de cotización trabajador e IRPF',
